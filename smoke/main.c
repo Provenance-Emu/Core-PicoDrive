@@ -205,6 +205,9 @@ int main(void) {
     ram[0x100] = ~saved_ram[0x100];
     PicoMem.cram[0] = 0;  // black backdrop; the state must bring red back
     Pico.m.dirtyPal = 1;
+    run_frame();
+    for (unsigned i = 0; i < frame_width * frame_height; i++)
+        if (frame_pixels[i] != 0) fail(10, "the backdrop did not turn black");
     if (!retro_unserialize(state, state_size)) fail(9, "retro_unserialize failed");
     if (memcmp(ram, saved_ram, ram_size) != 0) fail(11, "loading the state did not restore RAM");
     for (int i = 0; i < 10; i++) {
