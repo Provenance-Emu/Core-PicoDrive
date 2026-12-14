@@ -1,0 +1,4 @@
+[submodule "picodrive"]
+	path = picodrive
+	url = https://github.com/Provenance-Emu/picodrive.git
+	branch = Provenance-master
