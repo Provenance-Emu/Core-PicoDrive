@@ -1,0 +1,168 @@
+{
+  "module": "libpicodrive",
+  "compiler": "clang",
+  "engine": "picodrive",
+  "revision": "d1b7c0c42d43db6a7fd0f9fd58aee2d4cc413eab",
+  "license": [
+    "picodrive/COPYING",
+    "picodrive/pico/sound/emu2413/LICENSE"
+  ],
+  "flags": [
+    "-DEMU_F68K=1",
+    "-D_USE_CZ80=1",
+    "-DREVISION=\"\"",
+    "-Wno-everything"
+  ],
+  "c_flags": [
+    "-std=gnu99"
+  ],
+  "includes": [
+    "picodrive",
+    "picodrive/pico",
+    "picodrive/platform/libretro",
+    "picodrive/platform/libretro/libretro-common/include"
+  ],
+  "sources": [
+    "picodrive/cpu/cz80/cz80.c",
+    "picodrive/cpu/drc/cmn.c",
+    "picodrive/cpu/fame/famec.c",
+    "picodrive/cpu/sh2/mame/sh2pico.c",
+    "picodrive/cpu/sh2/sh2.c",
+    "picodrive/pico/32x/32x.c",
+    "picodrive/pico/32x/draw.c",
+    "picodrive/pico/32x/memory.c",
+    "picodrive/pico/32x/pwm.c",
+    "picodrive/pico/32x/sh2soc.c",
+    "picodrive/pico/cart.c",
+    "picodrive/pico/carthw/carthw.c",
+    "picodrive/pico/carthw/eeprom_spi.c",
+    "picodrive/pico/carthw/svp/memory.c",
+    "picodrive/pico/carthw/svp/ssp16.c",
+    "picodrive/pico/carthw/svp/svp.c",
+    "picodrive/pico/cd/cd_image.c",
+    "picodrive/pico/cd/cd_parse.c",
+    "picodrive/pico/cd/cdc.c",
+    "picodrive/pico/cd/cdd.c",
+    "picodrive/pico/cd/gfx.c",
+    "picodrive/pico/cd/gfx_dma.c",
+    "picodrive/pico/cd/mcd.c",
+    "picodrive/pico/cd/megasd.c",
+    "picodrive/pico/cd/memory.c",
+    "picodrive/pico/cd/misc.c",
+    "picodrive/pico/cd/pcm.c",
+    "picodrive/pico/cd/sek.c",
+    "picodrive/pico/debug.c",
+    "picodrive/pico/draw.c",
+    "picodrive/pico/draw2.c",
+    "picodrive/pico/eeprom.c",
+    "picodrive/pico/media.c",
+    "picodrive/pico/memory.c",
+    "picodrive/pico/misc.c",
+    "picodrive/pico/mode4.c",
+    "picodrive/pico/patch.c",
+    "picodrive/pico/pico.c",
+    "picodrive/pico/pico/memory.c",
+    "picodrive/pico/pico/pico.c",
+    "picodrive/pico/pico/xpcm.c",
+    "picodrive/pico/sek.c",
+    "picodrive/pico/sms.c",
+    "picodrive/pico/sound/mix.c",
+    "picodrive/pico/sound/resampler.c",
+    "picodrive/pico/sound/sn76496.c",
+    "picodrive/pico/sound/sound.c",
+    "picodrive/pico/sound/ym2612.c",
+    "picodrive/pico/sound/ym2413.c",
+    "picodrive/pico/state.c",
+    "picodrive/pico/videoport.c",
+    "picodrive/pico/z80if.c",
+    "picodrive/platform/common/mp3.c",
+    "picodrive/platform/common/mp3_sync.c",
+    "picodrive/platform/common/mp3_dummy.c",
+    "picodrive/platform/libretro/libretro.c",
+    "picodrive/platform/libretro/libretro-common/compat/compat_posix_string.c",
+    "picodrive/platform/libretro/libretro-common/compat/compat_strcasestr.c",
+    "picodrive/platform/libretro/libretro-common/compat/compat_strl.c",
+    "picodrive/platform/libretro/libretro-common/compat/fopen_utf8.c",
+    "picodrive/platform/libretro/libretro-common/encodings/encoding_utf.c",
+    "picodrive/platform/libretro/libretro-common/file/file_path.c",
+    "picodrive/platform/libretro/libretro-common/file/file_path_io.c",
+    "picodrive/platform/libretro/libretro-common/formats/png/rpng.c",
+    "picodrive/platform/libretro/libretro-common/memmap/memmap.c",
+    "picodrive/platform/libretro/libretro-common/streams/file_stream.c",
+    "picodrive/platform/libretro/libretro-common/streams/file_stream_transforms.c",
+    "picodrive/platform/libretro/libretro-common/streams/trans_stream.c",
+    "picodrive/platform/libretro/libretro-common/streams/trans_stream_pipe.c",
+    "picodrive/platform/libretro/libretro-common/string/stdstring.c",
+    "picodrive/platform/libretro/libretro-common/time/rtime.c",
+    "picodrive/platform/libretro/libretro-common/vfs/vfs_implementation.c",
+    "picodrive/unzip/unzip.c"
+  ],
+  "headers": {
+    "picodrive/pico/pico.h": "libpicodrive/pico/pico.h",
+    "picodrive/pico/pico_int.h": "libpicodrive/pico/pico_int.h",
+    "picodrive/pico/memory.h": "libpicodrive/pico/memory.h",
+    "picodrive/pico/patch.h": "libpicodrive/pico/patch.h",
+    "picodrive/pico/state.h": "libpicodrive/pico/state.h",
+    "picodrive/pico/debug.h": "libpicodrive/pico/debug.h",
+    "picodrive/pico/arm_features.h": "libpicodrive/pico/arm_features.h",
+    "picodrive/pico/pico_port.h": "libpicodrive/pico/pico_port.h",
+    "picodrive/pico/pico_types.h": "libpicodrive/pico/pico_types.h",
+    "picodrive/pico/carthw/carthw.h": "libpicodrive/pico/carthw/carthw.h",
+    "picodrive/pico/carthw/eeprom_spi.h": "libpicodrive/pico/carthw/eeprom_spi.h",
+    "picodrive/pico/carthw/svp/compiler.h": "libpicodrive/pico/carthw/svp/compiler.h",
+    "picodrive/pico/carthw/svp/ssp16.h": "libpicodrive/pico/carthw/svp/ssp16.h",
+    "picodrive/cpu/fame/fame.h": "libpicodrive/cpu/fame/fame.h",
+    "picodrive/cpu/cz80/cz80.h": "libpicodrive/cpu/cz80/cz80.h",
+    "picodrive/cpu/sh2/sh2.h": "libpicodrive/cpu/sh2/sh2.h",
+    "picodrive/platform/libretro/libretro-common/include/libretro.h": "libpicodrive/libretro.h"
+  },
+  "header_rewrites": {
+    "libpicodrive/pico/pico_int.h": [
+      [
+        "#include \"pico_types.h\"",
+        "#ifndef EMU_F68K\n#define EMU_F68K 1\n#endif\n#ifndef _USE_CZ80\n#define _USE_CZ80 1\n#endif\n#include \"pico_types.h\""
+      ],
+      [
+        "#include <cpu/fame/fame.h>",
+        "#include \"../cpu/fame/fame.h\""
+      ],
+      [
+        "#include <cpu/cz80/cz80.h>",
+        "#include \"../cpu/cz80/cz80.h\""
+      ],
+      [
+        "#include <cpu/sh2/sh2.h>",
+        "#include \"../cpu/sh2/sh2.h\""
+      ]
+    ],
+    "libpicodrive/cpu/fame/fame.h": [
+      [
+        "#include <pico/pico_port.h>",
+        "#include \"../../pico/pico_port.h\""
+      ]
+    ],
+    "libpicodrive/cpu/cz80/cz80.h": [
+      [
+        "#include <pico/pico_port.h>",
+        "#include \"../../pico/pico_port.h\""
+      ]
+    ],
+    "libpicodrive/cpu/sh2/sh2.h": [
+      [
+        "#include <pico/pico_types.h>",
+        "#include \"../../pico/pico_types.h\""
+      ],
+      [
+        "#include <pico/pico_port.h>",
+        "#include \"../../pico/pico_port.h\""
+      ]
+    ]
+  },
+  "smoke": "smoke/main.c",
+  "smoke_flags": [
+    "-std=gnu99"
+  ],
+  "link": [
+    "z"
+  ]
+}

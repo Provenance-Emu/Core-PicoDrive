@@ -1,0 +1,36 @@
+name: Package XCFramework
+
+# Builds and verifies the archive on every push and pull request. A merge to master
+# then releases it as the next patch version, five minutes after the last merge,
+# unless nothing that ships changed. Run it by hand with a version for a minor or
+# major release. https://github.com/Provenance-Emu/.github/tree/main/scripts/core
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Tag to release (vMAJOR.MINOR.PATCH); leave empty to build only
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    uses: Provenance-Emu/.github/.github/workflows/build-core.yml@4fb1b903d34d7e2fbc5de8523251d8ec47e12341
+    with:
+      tooling-ref: 4fb1b903d34d7e2fbc5de8523251d8ec47e12341
+
+  release:
+    needs: package
+    if: ${{ github.ref == 'refs/heads/master' && (github.event_name == 'push' || inputs.version != '') }}
+    uses: Provenance-Emu/.github/.github/workflows/release-core.yml@4fb1b903d34d7e2fbc5de8523251d8ec47e12341
+    permissions:
+      contents: write
+    with:
+      tooling-ref: 4fb1b903d34d7e2fbc5de8523251d8ec47e12341
+      version: ${{ inputs.version }}
+      settle-minutes: 5
