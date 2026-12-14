@@ -156,6 +156,72 @@
         "#include <pico/pico_port.h>",
         "#include \"../../pico/pico_port.h\""
       ]
+    ],
+    "libpicodrive/pico/pico.h": [
+      [
+        "#include <stdlib.h> // size_t",
+        "#include <stdlib.h> // size_t\n#include \"pico_types.h\""
+      ]
+    ],
+    "libpicodrive/pico/carthw/svp/ssp16.h": [
+      [
+        "/* \n * basic, incomplete SSP160x",
+        "#ifndef PICO_SSP16_H\n#define PICO_SSP16_H\n\n/* \n * basic, incomplete SSP160x"
+      ],
+      [
+        "void ssp1601_run(int cycles);\n",
+        "void ssp1601_run(int cycles);\n\n#endif\n"
+      ]
+    ],
+    "libpicodrive/pico/carthw/carthw.h": [
+      [
+        "\n/* svp */\n",
+        "#ifndef PICO_CARTHW_H\n#define PICO_CARTHW_H\n\n/* svp */\n"
+      ],
+      [
+        "void carthw_jcart_startup(void);\n",
+        "void carthw_jcart_startup(void);\n\n#endif /* PICO_CARTHW_H */\n"
+      ]
+    ],
+    "libpicodrive/pico/carthw/svp/compiler.h": [
+      [
+        "int  ssp_drc_entry(ssp1601_t *ssp, int cycles);\n",
+        "#ifndef PICO_SVP_COMPILER_H\n#define PICO_SVP_COMPILER_H\nint  ssp_drc_entry(ssp1601_t *ssp, int cycles);\n"
+      ],
+      [
+        "void ssp1601_dyn_run(int cycles);\n\n",
+        "void ssp1601_dyn_run(int cycles);\n\n\n#endif /* PICO_SVP_COMPILER_H */\n"
+      ]
+    ],
+    "libpicodrive/pico/debug.h": [
+      [
+        "\nchar *PDebugMain(void);\n",
+        "#ifndef PICO_DEBUG_H\n#define PICO_DEBUG_H\n\nchar *PDebugMain(void);\n"
+      ],
+      [
+        "int tl_read_uint(void *ptr);\n#endif\n",
+        "int tl_read_uint(void *ptr);\n#endif\n\n#endif /* PICO_DEBUG_H */\n"
+      ]
+    ],
+    "libpicodrive/pico/memory.h": [
+      [
+        "// memory map related stuff\n",
+        "#ifndef PICO_MEMORY_H\n#define PICO_MEMORY_H\n// memory map related stuff\n"
+      ],
+      [
+        "} sh2_memmap;\n",
+        "} sh2_memmap;\n\n#endif /* PICO_MEMORY_H */\n"
+      ]
+    ],
+    "libpicodrive/pico/state.h": [
+      [
+        "#include <stdlib.h>\n",
+        "#ifndef PICO_STATE_H\n#define PICO_STATE_H\n#include <stdlib.h>\n"
+      ],
+      [
+        "\ts32 r = (buf[*b + 3] << 24) | (buf[*b + 2] << 16) | (buf[*b + 1] << 8) | buf[*b];\n\t(*b) += 4;\n\treturn r;\n}\n",
+        "\ts32 r = (buf[*b + 3] << 24) | (buf[*b + 2] << 16) | (buf[*b + 1] << 8) | buf[*b];\n\t(*b) += 4;\n\treturn r;\n}\n\n#endif /* PICO_STATE_H */\n"
+      ]
     ]
   },
   "smoke": "smoke/main.c",
