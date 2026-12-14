@@ -63,7 +63,8 @@ static bool frame_delivered;
 
 static void video(const void *data, unsigned width, unsigned height, size_t pitch) {
     if (!data) fail(5, "the engine sent a duplicate frame it was not offered");
-    if (width * height > sizeof(frame_pixels) / sizeof(frame_pixels[0])) fail(4, "frame too large");
+    if (width < 256 || height < 192 || pitch < width * 2) fail(5, "the frame is too small");
+    if ((size_t)width * height > sizeof(frame_pixels) / sizeof(frame_pixels[0])) fail(4, "frame too large");
     frame_width = width;
     frame_height = height;
     for (unsigned y = 0; y < height; y++)
@@ -202,6 +203,8 @@ int main(void) {
     }
     if (!counted) fail(14, "the program's counter at $FF0000 never changed");
     ram[0x100] = ~saved_ram[0x100];
+    PicoMem.cram[0] = 0;  // black backdrop; the state must bring red back
+    Pico.m.dirtyPal = 1;
     if (!retro_unserialize(state, state_size)) fail(9, "retro_unserialize failed");
     if (memcmp(ram, saved_ram, ram_size) != 0) fail(11, "loading the state did not restore RAM");
     for (int i = 0; i < 10; i++) {
