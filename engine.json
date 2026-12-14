@@ -11,7 +11,6 @@
   "flags": [
     "-DEMU_F68K=1",
     "-D_USE_CZ80=1",
-    "-DUSE_TREMOR",
     "-DREVISION=\"\"",
     "-Wno-everything"
   ],
@@ -22,9 +21,19 @@
     "picodrive",
     "picodrive/pico",
     "picodrive/platform/libretro",
-    "picodrive/platform/libretro/libretro-common/include",
-    "picodrive/platform/common/tremor"
+    "picodrive/platform/libretro/libretro-common/include"
   ],
+  "source_flags": {
+    "picodrive/platform/common/tremor": [
+      "-Ipicodrive/platform/common/tremor",
+      "-DUSE_TREMOR",
+      "-fvisibility=hidden"
+    ],
+    "picodrive/platform/common/ogg.c": [
+      "-Ipicodrive/platform/common/tremor",
+      "-DUSE_TREMOR"
+    ]
+  },
   "sources": [
     "picodrive/cpu/cz80/cz80.c",
     "picodrive/cpu/drc/cmn.c",
