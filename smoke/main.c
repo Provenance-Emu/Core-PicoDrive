@@ -3,6 +3,8 @@
 #include <libpicodrive/libretro.h>
 #include <libpicodrive/pico/pico_int.h>
 
+#include <math.h>
+
 #include <stdarg.h>
 #include <stdbool.h>
 #include <stdint.h>
@@ -56,20 +58,23 @@ static void build_rom(void) {
 static uint16_t frame_pixels[1024 * 1024];
 static unsigned frame_width, frame_height;
 static size_t frame_samples;
-static int16_t sample_min, sample_max;
+static int16_t sample_min, sample_max, right_min, right_max;
+static bool frame_delivered;
 
 static void video(const void *data, unsigned width, unsigned height, size_t pitch) {
-    if (!data) return;  // duped frame
+    if (!data) fail(5, "the engine sent a duplicate frame it was not offered");
     if (width * height > sizeof(frame_pixels) / sizeof(frame_pixels[0])) fail(4, "frame too large");
     frame_width = width;
     frame_height = height;
     for (unsigned y = 0; y < height; y++)
         memcpy(&frame_pixels[y * width], (const uint8_t *)data + y * pitch, width * 2);
+    frame_delivered = true;
 }
 
 static void audio_sample(int16_t left, int16_t right) {
-    (void)right;
     frame_samples++;
+    if (right < right_min) right_min = right;
+    if (right > right_max) right_max = right;
     if (left < sample_min) sample_min = left;
     if (left > sample_max) sample_max = left;
 }
@@ -111,6 +116,7 @@ static bool environment(unsigned command, void *data) {
 
 typedef struct {
     uint16_t *pixels;
+    unsigned width, height;
     uint8_t *ram;
 } Snapshot;
 
@@ -118,7 +124,11 @@ static void run_frame(void) {
     frame_samples = 0;
     sample_min = INT16_MAX;
     sample_max = INT16_MIN;
+    right_min = INT16_MAX;
+    right_max = INT16_MIN;
+    frame_delivered = false;
     retro_run();
+    if (!frame_delivered) fail(5, "retro_run sent no frame");
 }
 
 int main(void) {
@@ -143,7 +153,8 @@ int main(void) {
     struct retro_system_av_info av;
     retro_get_system_av_info(&av);
     const double rate = av.timing.sample_rate;
-    if (rate < 8000) fail(3, "no sample rate");
+    if (!isfinite(rate) || rate < 8000 || rate > 192000) fail(3, "invalid sample rate");
+    if (!isfinite(av.timing.fps) || av.timing.fps < 49 || av.timing.fps > 61) fail(3, "invalid frame rate");
 
     size_t total = 0;
     for (int i = 0; i < 60; i++) {
@@ -159,7 +170,7 @@ int main(void) {
     const double seconds = 60.0 / av.timing.fps;
     if (total < rate * seconds * 0.97 || total > rate * seconds * 1.03) fail(6, "60 frames do not match the sample rate");
     if (frame_samples == 0) fail(7, "the last frame has no audio");
-    if (sample_max - sample_min < 1000) fail(7, "PSG tone 0 is silent");
+    if (sample_max - sample_min < 1000 || right_max - right_min < 1000) fail(7, "PSG tone 0 is silent");
 
     uint8_t *ram = retro_get_memory_data(RETRO_MEMORY_SYSTEM_RAM);
     const size_t ram_size = retro_get_memory_size(RETRO_MEMORY_SYSTEM_RAM);
@@ -180,6 +191,9 @@ int main(void) {
     const size_t pixels = frame_width * frame_height;
     for (int i = 0; i < 10; i++) {
         run_frame();
+        if (frame_width * frame_height != pixels) fail(12, "the frame size changed");
+        expected[i].width = frame_width;
+        expected[i].height = frame_height;
         expected[i].pixels = malloc(pixels * 2);
         expected[i].ram = malloc(ram_size);
         memcpy(expected[i].pixels, frame_pixels, pixels * 2);
@@ -192,6 +206,7 @@ int main(void) {
     if (memcmp(ram, saved_ram, ram_size) != 0) fail(11, "loading the state did not restore RAM");
     for (int i = 0; i < 10; i++) {
         run_frame();
+        if (frame_width != expected[i].width || frame_height != expected[i].height) fail(12, "replayed frame size differs");
         if (memcmp(frame_pixels, expected[i].pixels, pixels * 2) != 0) fail(12, "replayed video differs");
         if (memcmp(ram, expected[i].ram, ram_size) != 0) fail(13, "replayed RAM differs");
     }
