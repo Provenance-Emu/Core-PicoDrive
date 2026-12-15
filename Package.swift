@@ -11,8 +11,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "libpicodrive",
-            url: "https://github.com/Provenance-Emu/Core-PicoDrive/releases/download/v0.1.0/libpicodrive.xcframework.zip",
-            checksum: "0e0e7db05671b82a1e66c1c1f0050ccab4921542e752f2d669dfbef18fbb310f"
+            url: "https://github.com/Provenance-Emu/Core-PicoDrive/releases/download/v0.1.2/libpicodrive.xcframework.zip",
+            checksum: "18070b1847e5def08f9cc880f1d9ba50dd2beb766709755ba74fb7f6d2134757"
         )
     ]
 )
