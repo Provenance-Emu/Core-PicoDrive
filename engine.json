@@ -162,6 +162,10 @@
       [
         "#include <cpu/sh2/sh2.h>",
         "#include \"../cpu/sh2/sh2.h\""
+      ],
+      [
+        "elprintf(w,\"%csh2 \"f,",
+        "elprintf(w,\"%csh2 \" f,"
       ]
     ],
     "libpicodrive/cpu/fame/fame.h": [
